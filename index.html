@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-  <meta name="theme-color" content="#0f2447"/>
+  <meta name="theme-color" content="#eaf4fb"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DripIQ"/>
@@ -11,51 +11,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --navy:#0f2447; --blue:#1a3a6e; --accent:#00b4d8; --green:#00e676;
-      --amber:#ffab40; --red:#ff5252; --purple:#ce93d8;
-      --surface:#162040; --card:#1e2d50; --border:rgba(0,180,216,0.18);
-      --text:#e8f4fd; --muted:#7fa8c9;
+      --navy:#eaf4fb; --blue:#2f7fd1; --accent:#0077b6; --green:#15803d;
+      --amber:#c2650a; --red:#d32f2f; --purple:#7b1fa2;
+      --surface:#ffffff; --card:#ffffff; --border:rgba(0,119,182,0.2);
+      --text:#0f2447; --muted:#4a6785;
       --font-ui:'DM Sans',sans-serif; --font-num:'Space Mono',monospace;
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
     body{font-family:var(--font-ui);background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden;}
     body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-      background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(0,180,216,0.08) 0%,transparent 60%),
-                 radial-gradient(ellipse 60% 80% at 80% 80%,rgba(26,58,110,0.6) 0%,transparent 70%);}
+      background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(0,119,182,0.10) 0%,transparent 60%),
+                 radial-gradient(ellipse 60% 80% at 80% 80%,rgba(47,127,209,0.10) 0%,transparent 70%);}
     /* HEADER */
-    .header{position:sticky;top:0;z-index:100;background:rgba(15,36,71,0.94);
+    .header{position:sticky;top:0;z-index:100;background:linear-gradient(120deg,#0077b6,#2f7fd1);
       backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
-      padding:12px 18px;display:flex;align-items:center;gap:10px;}
+      padding:14px 18px;display:flex;align-items:center;gap:10px;}
     .header-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--blue));
       border-radius:11px;display:flex;align-items:center;justify-content:center;
       font-size:19px;box-shadow:0 0 14px rgba(0,180,216,0.4);flex-shrink:0;}
-    .header-text h1{font-size:19px;font-weight:700;letter-spacing:-0.3px;}
-    .header-text p{font-size:10px;color:var(--muted);margin-top:1px;}
-    .version-tag{display:inline-block;background:rgba(0,230,118,0.12);border:1px solid rgba(0,230,118,0.3);
-      color:var(--green);border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700;margin-left:6px;}
-    .header-badge{margin-left:auto;font-size:10px;font-weight:600;
-      background:rgba(0,180,216,0.15);border:1px solid rgba(0,180,216,0.3);
-      color:var(--accent);padding:4px 10px;border-radius:20px;}
+    .header-text h1{font-size:22px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;}
+    .header-text p{font-size:12px;color:rgba(255,255,255,0.85);margin-top:1px;}
+    .version-tag{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);
+      color:#ffffff;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;margin-left:6px;}
+    .header-badge{margin-left:auto;font-size:11px;font-weight:600;
+      background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);
+      color:#ffffff;padding:5px 11px;border-radius:20px;}
     /* NAV */
     .nav{display:flex;background:var(--surface);border-bottom:1px solid var(--border);
       position:sticky;top:63px;z-index:99;}
-    .nav-tab{flex:1;padding:12px 6px;text-align:center;font-size:11px;font-weight:600;
+    .nav-tab{flex:1;padding:13px 6px;text-align:center;font-size:13px;font-weight:600;
       color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;
       transition:all 0.2s;user-select:none;letter-spacing:0.3px;}
     .nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
-    .nav-tab span{display:block;font-size:17px;margin-bottom:2px;}
+    .nav-tab span{display:block;font-size:19px;margin-bottom:2px;}
     /* PAGES */
     .page{display:none;padding:14px;position:relative;z-index:1;padding-bottom:30px;}
     .page.active{display:block;animation:fadeIn 0.25s ease;}
     @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
     /* CARDS */
     .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;}
-    .card-title{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+    .card-title{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
     /* FORM */
-    label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;letter-spacing:0.3px;}
-    select,input[type="number"]{width:100%;background:rgba(255,255,255,0.06);border:1.5px solid var(--border);
-      border-radius:10px;color:var(--text);font-family:var(--font-ui);font-size:14px;font-weight:500;
-      padding:11px 13px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+    label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px;letter-spacing:0.3px;}
+    select,input[type="number"]{width:100%;background:rgba(0,119,182,0.05);border:1.5px solid var(--border);
+      border-radius:10px;color:var(--text);font-family:var(--font-ui);font-size:16px;font-weight:500;
+      padding:12px 13px;outline:none;transition:border-color 0.2s,box-shadow 0.2s;
       appearance:none;-webkit-appearance:none;}
     select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300b4d8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
@@ -67,7 +67,7 @@
     .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
     /* CATEGORY SELECTOR */
     .cat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
-    .cat-btn{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;
+    .cat-btn{padding:6px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;
       background:var(--card);border:1px solid var(--border);color:var(--muted);transition:all 0.2s;}
     .cat-btn.active{background:rgba(0,180,216,0.15);border-color:rgba(0,180,216,0.4);color:var(--accent);}
     /* RESULT */
@@ -76,10 +76,10 @@
       text-align:center;margin-bottom:12px;position:relative;overflow:hidden;}
     .result-box::before{content:'';position:absolute;inset:0;
       background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,0.08) 0%,transparent 70%);}
-    .result-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
-    .result-rate{font-family:var(--font-num);font-size:58px;font-weight:700;line-height:1;
-      color:var(--green);transition:color 0.3s;animation:pulse-glow 3s ease-in-out infinite;}
-    .result-unit{font-size:16px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:1px;}
+    .result-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+    .result-rate{font-family:var(--font-num);font-size:66px;font-weight:700;line-height:1;
+      color:#FF0000;transition:color 0.3s;animation:pulse-glow 3s ease-in-out infinite;}
+    .result-unit{font-size:18px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:1px;}
     .result-rate.warn{color:var(--amber);}
     .result-rate.danger{color:var(--red);}
     @keyframes pulse-glow{0%,100%{text-shadow:0 0 20px currentColor;}50%{text-shadow:0 0 40px currentColor,0 0 60px currentColor;}}
@@ -88,68 +88,68 @@
     .amio-phase{border-radius:14px;padding:14px;text-align:center;border:1.5px solid;}
     .amio-phase.p1{background:rgba(0,180,216,0.1);border-color:rgba(0,180,216,0.3);}
     .amio-phase.p2{background:rgba(255,171,64,0.1);border-color:rgba(255,171,64,0.3);}
-    .amio-phase .ph-label{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+    .amio-phase .ph-label{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
     .amio-phase.p1 .ph-label{color:var(--accent);}
     .amio-phase.p2 .ph-label{color:var(--amber);}
-    .amio-phase .ph-rate{font-family:var(--font-num);font-size:28px;font-weight:700;line-height:1;}
+    .amio-phase .ph-rate{font-family:var(--font-num);font-size:32px;font-weight:700;line-height:1;}
     .amio-phase.p1 .ph-rate{color:var(--accent);}
     .amio-phase.p2 .ph-rate{color:var(--amber);}
-    .amio-phase .ph-sub{font-size:10px;color:var(--muted);margin-top:4px;}
+    .amio-phase .ph-sub{font-size:12px;color:var(--muted);margin-top:4px;}
     /* INFO GRID */
     .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-    .info-chip{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 11px;}
-    .info-chip .key{font-size:9px;color:var(--muted);font-weight:600;letter-spacing:0.5px;margin-bottom:3px;}
-    .info-chip .val{font-size:13px;font-weight:700;font-family:var(--font-num);}
+    .info-chip{background:rgba(0,119,182,0.05);border:1px solid var(--border);border-radius:10px;padding:9px 11px;}
+    .info-chip .key{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0.5px;margin-bottom:3px;}
+    .info-chip .val{font-size:15px;font-weight:700;font-family:var(--font-num);}
     /* RANGE BAR */
     .range-bar-wrap{margin-bottom:12px;}
-    .range-bar-label{font-size:11px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;}
-    .range-bar-track{height:5px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;}
+    .range-bar-label{font-size:13px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;}
+    .range-bar-track{height:6px;background:rgba(0,119,182,0.1);border-radius:10px;overflow:hidden;}
     .range-bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--green),var(--amber));
       transition:width 0.4s cubic-bezier(.4,0,.2,1);}
     /* ALERT */
-    .alert{border-radius:10px;padding:9px 13px;font-size:12px;font-weight:500;
+    .alert{border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500;
       margin-bottom:12px;display:flex;gap:8px;align-items:flex-start;}
     .alert.ok{background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.25);color:var(--green);}
     .alert.warn{background:rgba(255,171,64,0.1);border:1px solid rgba(255,171,64,0.25);color:var(--amber);}
     .alert.danger{background:rgba(255,82,82,0.1);border:1px solid rgba(255,82,82,0.25);color:var(--red);}
-    .alert-icon{font-size:15px;flex-shrink:0;}
-    .notes{background:rgba(0,180,216,0.07);border-left:3px solid var(--accent);
-      border-radius:0 10px 10px 0;padding:9px 13px;font-size:12px;color:var(--muted);line-height:1.6;}
+    .alert-icon{font-size:17px;flex-shrink:0;}
+    .notes{background:rgba(0,119,182,0.06);border-left:3px solid var(--accent);
+      border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;color:var(--text);line-height:1.6;}
     /* REFERENCE */
-    .ref-section-hdr{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+    .ref-section-hdr{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
       color:var(--accent);padding:14px 0 8px;display:flex;align-items:center;gap:8px;}
     .ref-section-hdr::after{content:'';flex:1;height:1px;background:var(--border);}
-    .ref-drug-header{background:linear-gradient(135deg,var(--blue),var(--surface));
+    .ref-drug-header{background:linear-gradient(135deg,var(--blue),var(--accent));
       border:1px solid var(--border);border-radius:14px 14px 0 0;padding:12px 14px;}
-    .ref-drug-header h3{font-size:14px;font-weight:700;}
-    .ref-drug-header p{font-size:11px;color:var(--muted);margin-top:2px;}
+    .ref-drug-header h3{font-size:16px;font-weight:700;color:#ffffff;}
+    .ref-drug-header p{font-size:13px;color:rgba(255,255,255,0.85);margin-top:2px;}
     .ref-table-wrap{overflow-x:auto;margin-bottom:16px;border:1px solid var(--border);
       border-top:none;border-radius:0 0 14px 14px;}
-    table{width:100%;border-collapse:collapse;font-size:12px;}
-    th{background:rgba(0,180,216,0.15);color:var(--accent);font-weight:700;
-      padding:9px 10px;text-align:center;font-size:10px;letter-spacing:0.5px;white-space:nowrap;}
+    table{width:100%;border-collapse:collapse;font-size:14px;}
+    th{background:rgba(0,119,182,0.12);color:var(--accent);font-weight:700;
+      padding:10px 11px;text-align:center;font-size:12px;letter-spacing:0.5px;white-space:nowrap;}
     th:first-child{text-align:left;}
-    td{padding:8px 10px;text-align:center;border-top:1px solid rgba(255,255,255,0.04);
-      font-family:var(--font-num);font-size:11px;white-space:nowrap;}
-    td:first-child{font-weight:700;color:var(--accent);background:rgba(0,180,216,0.07);
+    td{padding:9px 11px;text-align:center;border-top:1px solid rgba(0,119,182,0.08);
+      font-family:var(--font-num);font-size:13px;white-space:nowrap;}
+    td:first-child{font-weight:700;color:var(--accent);background:rgba(0,119,182,0.05);
       text-align:left;position:sticky;left:0;}
-    tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
-    tr:nth-child(even) td:first-child{background:rgba(0,180,216,0.09);}
+    tr:nth-child(even) td{background:rgba(0,119,182,0.03);}
+    tr:nth-child(even) td:first-child{background:rgba(0,119,182,0.07);}
     /* ABOUT */
     .about-hero{text-align:center;padding:24px 16px 16px;}
     .about-hero .big-icon{font-size:52px;margin-bottom:10px;filter:drop-shadow(0 0 20px rgba(0,180,216,0.5));}
-    .about-hero h2{font-size:26px;font-weight:700;}
-    .about-hero p{color:var(--muted);font-size:13px;margin-top:5px;}
-    .drug-pill{display:inline-block;background:rgba(0,180,216,0.1);border:1px solid rgba(0,180,216,0.25);
-      color:var(--accent);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;margin:3px;}
-    .drug-pill.new{background:rgba(0,230,118,0.1);border-color:rgba(0,230,118,0.3);color:var(--green);}
-    .disclaimer{background:rgba(255,82,82,0.08);border:1px solid rgba(255,82,82,0.2);
-      border-radius:12px;padding:14px 16px;font-size:12px;color:#ff8a80;line-height:1.6;}
+    .about-hero h2{font-size:30px;font-weight:700;}
+    .about-hero p{color:var(--muted);font-size:15px;margin-top:5px;}
+    .drug-pill{display:inline-block;background:rgba(0,119,182,0.08);border:1px solid rgba(0,119,182,0.25);
+      color:var(--accent);border-radius:20px;padding:5px 11px;font-size:13px;font-weight:600;margin:3px;}
+    .drug-pill.new{background:rgba(21,128,61,0.08);border-color:rgba(21,128,61,0.3);color:var(--green);}
+    .disclaimer{background:rgba(211,47,47,0.07);border:1px solid rgba(211,47,47,0.25);
+      border-radius:12px;padding:14px 16px;font-size:14px;color:#b71c1c;line-height:1.6;}
     .disclaimer strong{display:block;margin-bottom:4px;}
-    .footer{text-align:center;padding:16px 16px 28px;font-size:11px;color:var(--muted);}
+    .footer{text-align:center;padding:16px 16px 28px;font-size:13px;color:var(--muted);}
     /* REF FILTER */
     .ref-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
-    .ref-filter-btn{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;
+    .ref-filter-btn{padding:6px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;
       background:var(--card);border:1px solid var(--border);color:var(--muted);transition:all 0.2s;}
     .ref-filter-btn.active{background:rgba(0,180,216,0.15);border-color:rgba(0,180,216,0.4);color:var(--accent);}
   </style>
@@ -158,7 +158,7 @@
 <header class="header">
   <div class="header-icon">💉</div>
   <div class="header-text">
-    <h1>DripIQ <span class="version-tag">v3.1</span></h1>
+    <h1>DripIQ <span class="version-tag">v3.2</span></h1>
     <p>ICU Infusion Rate Calculator</p>
   </div>
   <div class="header-badge">Custom Edition</div>
@@ -197,7 +197,7 @@
       <div class="field">
         <label>Unit</label>
         <input type="text" id="doseUnit" readonly
-          style="background:rgba(0,180,216,0.07);border-color:rgba(0,180,216,0.2);color:var(--accent);font-weight:700;cursor:default;"/>
+          style="background:rgba(0,119,182,0.06);border-color:rgba(0,119,182,0.25);color:var(--accent);font-weight:700;cursor:default;font-size:16px;"/>
       </div>
     </div>
   </div>
@@ -263,22 +263,23 @@
   <div class="about-hero">
     <div class="big-icon">💉</div>
     <h2>DripIQ</h2>
-    <p>ICU Infusion Rate Calculator · v3.1 (Custom)</p>
+    <p>ICU Infusion Rate Calculator · v3.2 (Custom)</p>
   </div>
   <div class="card">
-    <div class="card-title">What's Changed in v3.1</div>
+    <div class="card-title">What's Changed in v3.2</div>
     <div style="font-size:13px;color:var(--muted);line-height:2;">
-      🔧 <b style="color:var(--text);">Noradrenaline</b> — 泡法改為 16mg/250ml NS（4 amp）<br/>
+      🔧 <b style="color:var(--text);">Norepinephrine</b> — 泡法改為 16mg/250ml NS（4 amp）<br/>
       🔧 <b style="color:var(--text);">Dopamine</b> — 泡法改為 400mg/250ml NS（EasyDopa）<br/>
       🔧 <b style="color:var(--text);">Dobutamine</b> — 泡法改為 500mg/250ml NS（2 amp）<br/>
-      🔧 <b style="color:var(--text);">Adrenaline (Epinephrine)</b> — 泡法改為 1mg/500ml NS（1 amp）<br/>
-      ✅ 其餘藥物與 v3.0 相同
+      🔧 <b style="color:var(--text);">Adrenaline (Epinephrine)</b> — 新增 1mg/250ml NS 濃縮泡法選項（原 1mg/500ml 保留）<br/>
+      🎨 介面改為亮色主題，字體整體放大，提升可讀性<br/>
+      ✅ 其餘藥物與 v3.1 相同
     </div>
   </div>
   <div class="card">
     <div class="card-title">Existing Drugs (v1/v2)</div>
     <div>
-      <span class="drug-pill">Noradrenaline</span><span class="drug-pill">Adrenaline</span>
+      <span class="drug-pill">Norepinephrine</span><span class="drug-pill">Adrenaline</span>
       <span class="drug-pill">Dobutamine</span><span class="drug-pill">Dopamine</span>
       <span class="drug-pill">Phenylephrine</span><span class="drug-pill">Vasopressin</span>
       <span class="drug-pill">Milrinone ×2</span><span class="drug-pill">NTG ×2</span>
@@ -320,11 +321,11 @@
     institution's protocols, local pharmacy policies, and clinical guidelines.
     Not a substitute for clinical judgment.
   </div>
-  <div class="footer">Built with ❤️ for ICU clinicians · DripIQ v3.1 Custom</div>
+  <div class="footer">Built with ❤️ for ICU clinicians · DripIQ v3.2 Custom</div>
 </div>
 <script>
 // ══════════════════════════════════════════════════════
-//  DRUG DATABASE v3.1 (custom concentrations)
+//  DRUG DATABASE v3.2 (custom concentrations)
 //  conc unit must match dose unit for correct formula
 // ══════════════════════════════════════════════════════
 const CATEGORIES = [
@@ -338,20 +339,24 @@ const CATEGORIES = [
 ];
 const DRUGS = [
   // ── VASOPRESSORS & INOTROPES ──────────────────────
-  { cat:"vasopressors", name:"Noradrenaline", preparations:[
-    { label:"16mg / 250ml NS（4 amp）",     conc:64,   unit:"mcg/kg/min", doseMin:0.01, doseMax:1.0,  defaultDose:0.1,   notes:"First-line vasopressor in septic shock. Titrate to MAP ≥ 65 mmHg. 本院泡法：Noradrenaline 4 amp（4mg/amp）in NS 250ml。", tableDoses:[0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0] },
+  { cat:"vasopressors", name:"Norepinephrine", preparations:[
+    { label:"16mg / 250ml NS（4 amp，標準）", conc:64,   unit:"mcg/kg/min", doseMin:0.01, doseMax:1.0,  defaultDose:0.1,   notes:"First-line vasopressor in septic shock. Titrate to MAP ≥ 65 mmHg. 本院泡法：Norepinephrine 4 amp（4mg/amp）in NS 250ml。", tableDoses:[0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0] },
+    { label:"16mg / 500ml NS（4 amp，濃度減半）", conc:32,   unit:"mcg/kg/min", doseMin:0.01, doseMax:1.0,  defaultDose:0.1,   notes:"First-line vasopressor in septic shock. Titrate to MAP ≥ 65 mmHg. 本院泡法：Norepinephrine 4 amp（4mg/amp）in NS 500ml；濃度為標準泡法的一半，同劑量下流速加倍，注意輸液總量。", tableDoses:[0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0] },
   ]},
   { cat:"vasopressors", name:"Adrenaline (Epinephrine)", preparations:[
-    { label:"1mg / 500ml NS（1 amp）",      conc:2,    unit:"mcg/kg/min", doseMin:0.01, doseMax:1.0,  defaultDose:0.1,   notes:"Monitor HR and arrhythmias. High doses cause lactic acidosis. 本院泡法：Adrenaline 1 amp（1mg/amp）in NS 500ml；濃度較低，等劑量下流速會相對偏高，注意輸液總量。", tableDoses:[0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0] },
+    { label:"1mg / 500ml NS（1 amp，標準）", conc:2,    unit:"mcg/kg/min", doseMin:0.01, doseMax:1.0,  defaultDose:0.1,   notes:"First line inotrope. Low dose range for inotropic effect: 0.01–0.05 mcg/kg/min. Over 0.08 mcg/kg/min → vasopressor effect.", tableDoses:[0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0] },
+    { label:"1mg / 250ml NS（1 amp，濃縮）", conc:4,    unit:"mcg/kg/min", doseMin:0.01, doseMax:1.0,  defaultDose:0.1,   notes:"First line inotrope. Low dose range for inotropic effect: 0.01–0.05 mcg/kg/min. Over 0.08 mcg/kg/min → vasopressor effect.", tableDoses:[0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0] },
   ]},
   { cat:"vasopressors", name:"Vasopressin ⚠", preparations:[
     { label:"20 Units / 50ml NS",          conc:0.4,  unit:"units/min",  doseMin:0.01, doseMax:0.04, defaultDose:0.02,  notes:"⚠ NOT weight-based. Fixed dose. Used as adjunct to noradrenaline in refractory shock.", tableDoses:[0.01,0.02,0.03,0.04] },
   ]},
   { cat:"vasopressors", name:"Dopamine", preparations:[
-    { label:"400mg / 250ml NS（EasyDopa）", conc:1600, unit:"mcg/kg/min", doseMin:2,    doseMax:20,   defaultDose:5,     notes:"Dose-dependent: <5 dopaminergic, 5–10 beta, >10 alpha. Monitor arrhythmias. 本院泡法：EasyDopa（Dopamine 400mg/250ml，已為現成稀釋袋）。", tableDoses:[2,3,4,5,6,7,8,10,12,14,16,18,20] },
+    { label:"400mg / 250ml NS（EasyDopa，標準）", conc:1600, unit:"mcg/kg/min", doseMin:2,    doseMax:20,   defaultDose:5,     notes:"Dose-dependent: <5 dopaminergic, 5–10 beta, >10 alpha. Monitor arrhythmias. 本院泡法：EasyDopa（Dopamine 400mg/250ml，已為現成稀釋袋）。", tableDoses:[2,3,4,5,6,7,8,10,12,14,16,18,20] },
+    { label:"400mg / 500ml NS（濃度減半）", conc:800,  unit:"mcg/kg/min", doseMin:2,    doseMax:20,   defaultDose:5,     notes:"Dose-dependent: <5 dopaminergic, 5–10 beta, >10 alpha. Monitor arrhythmias. 本院泡法：Dopamine 400mg in NS 500ml；濃度為標準泡法的一半，同劑量下流速加倍，注意輸液總量。", tableDoses:[2,3,4,5,6,7,8,10,12,14,16,18,20] },
   ]},
   { cat:"vasopressors", name:"Dobutamine", preparations:[
-    { label:"500mg / 250ml NS（2 amp）",    conc:2000, unit:"mcg/kg/min", doseMin:2,    doseMax:20,   defaultDose:5,     notes:"Positive inotrope. Titrate to cardiac output. May cause hypotension and tachyarrhythmias. 本院泡法：Dobutamine 2 amp（250mg/amp）in NS 250ml。", tableDoses:[2,3,4,5,6,7,8,10,12,15,18,20] },
+    { label:"500mg / 250ml NS（2 amp，標準）", conc:2000, unit:"mcg/kg/min", doseMin:2,    doseMax:20,   defaultDose:5,     notes:"Positive inotrope. Titrate to cardiac output. May cause hypotension and tachyarrhythmias. 本院泡法：Dobutamine 2 amp（250mg/amp）in NS 250ml。", tableDoses:[2,3,4,5,6,7,8,10,12,15,18,20] },
+    { label:"500mg / 500ml NS（2 amp，濃度減半）", conc:1000, unit:"mcg/kg/min", doseMin:2,    doseMax:20,   defaultDose:5,     notes:"Positive inotrope. Titrate to cardiac output. May cause hypotension and tachyarrhythmias. 本院泡法：Dobutamine 2 amp（250mg/amp）in NS 500ml；濃度為標準泡法的一半，同劑量下流速加倍，注意輸液總量。", tableDoses:[2,3,4,5,6,7,8,10,12,15,18,20] },
   ]},
   { cat:"vasopressors", name:"Phenylephrine", preparations:[
     { label:"10mg / 50ml NS",              conc:200,  unit:"mcg/kg/min", doseMin:0.5,  doseMax:6.0,  defaultDose:1.0,   notes:"Pure alpha-agonist. No chronotropic effect. May cause reflex bradycardia.", tableDoses:[0.5,0.75,1.0,1.5,2.0,2.5,3.0,4.0,5.0,6.0] },
